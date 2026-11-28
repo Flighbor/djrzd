@@ -12,7 +12,7 @@ export const PERFIL = {
   nome:     'DJ Resende',
   alias:    'RZD',
   cidade:   'Brasil',                          // « TROCAR » ex.: 'São Paulo · SP'
-  status:   'Agenda aberta · 2026',
+  status:   'Agenda aberta · 2026/27',       // cobre o que resta de 2026 e o ano todo
   tagline:  'Sets · Eventos · Festas',
 
   frase:    'Open format de verdade: <b>funk, eletrônica, pop</b> e o que mais ' +
@@ -226,7 +226,7 @@ export const NUMEROS = [
   { valor: '6+',   rotulo: 'Estilos no set' },
   { valor: '100%', rotulo: 'Open format' },
   { valor: '24h',  rotulo: 'Resposta ao booking' },
-  { valor: '2026', rotulo: 'Agenda aberta' }
+  { valor: '2027', rotulo: 'Agenda aberta' }
 ];
 
 /* -------------------------------------------------------------
@@ -255,5 +255,5 @@ export const SOBRE = {
    ------------------------------------------------------------- */
 export const TICKER = [
   'Funk', 'Eletrônica', 'Pop', 'House', 'Throwback', 'Open Format',
-  'Booking 2026', 'Sets ao vivo', 'A.K.A. RZD'
+  'Booking 2026/27', 'Sets ao vivo', 'A.K.A. RZD'
 ];
