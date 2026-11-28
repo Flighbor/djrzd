@@ -549,7 +549,12 @@
    para ver onde a música estava. Em ponteiro grosseiro ela nasce alta e com
    a cabeça à mostra. */
 @media (pointer: coarse) {
-  .player-progresso { height: 10px; }
+  /* O `:hover` entra junto de propósito: no iOS o hover "gruda" depois do
+     toque, e `.player-progresso:hover { height: 8px }` tem especificidade
+     maior que um `.player-progresso` sozinho. Sem isto, tocar na barra para
+     pular na faixa a ENCOLHERIA de 10px para 8px e ela ficaria assim. */
+  .player-progresso,
+  .player-progresso:hover { height: 10px; }
   .player-cabeca { transform: translate(-50%, -50%) scale(1); }
 }
 
@@ -576,7 +581,12 @@
     gap: .55rem;
     padding-bottom: .9rem;
   }
-  .player-controles { justify-self: center; }
+  /* Descendente de propósito — é a MESMA armadilha do .ctrl lá em cima, e eu
+     caí nela duas vezes. A regra base `.player-controles { justify-self: end }`
+     mora ~40 linhas ABAIXO desta, com a mesma especificidade, e no empate
+     ganha quem vem depois: um `.player-controles` sozinho aqui seria letra
+     morta. Com `.player-corpo` na frente vira (0,2,0) e passa a valer. */
+  .player-corpo .player-controles { justify-self: center; }
 }
 
 .player-faixa {

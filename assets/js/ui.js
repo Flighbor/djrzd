@@ -8,8 +8,17 @@ import { PERFIL, ESTILOS, SETS, SERVICOS, INCLUI, NUMEROS, SOBRE, TICKER, EXEMPL
 import { player, formatarTempo } from './player.js';
 import { desenharCapa, desenharCapaMini } from './viz.js';
 
-/** Esse valor ainda é o de exemplo do config.js? */
-const ehExemplo = v => EXEMPLOS.includes(String(v));
+/** O campo ainda está com o valor de exemplo do config.js?
+ *
+ *  Compara por CAMPO, não contra uma lista solta: 'djrzd' é exemplo tanto de
+ *  instagram quanto de soundcloud, e trocar um não pode destravar o outro.
+ *
+ *  Campo ausente de EXEMPLOS nunca conta como exemplo — é exatamente assim
+ *  que o dono escapa caso o contato real dele seja igual ao valor de exemplo,
+ *  o que é bem possível, já que 'djrzd' é a alça da própria marca. */
+const ehExemplo = (campo, valor) =>
+  Object.prototype.hasOwnProperty.call(EXEMPLOS, campo) &&
+  String(valor) === EXEMPLOS[campo];
 
 /* ---------- Ícones ---------- */
 const ICONES = {
@@ -130,7 +139,18 @@ function montarFiltros() {
       : SETS.filter(s => s.estilo === filtro);
 
     $$('.set-card').forEach(card => {
-      card.classList.toggle('oculto', !visiveis.some(v => v.id === card.dataset.id));
+      const esconder = !visiveis.some(v => v.id === card.dataset.id);
+      const estavaOculto = card.classList.contains('oculto');
+      card.classList.toggle('oculto', esconder);
+
+      // Reapareceu agora: o canvas pode estar com o bitmap de um tamanho
+      // antigo, porque o handler de resize do viz.js pula card oculto de
+      // propósito (senão vaza laço de rAF a cada rolagem no celular). Sem
+      // redesenhar aqui, a capa volta escalada e borrada.
+      if (estavaOculto && !esconder) {
+        const cv = card.querySelector('canvas[data-capa]');
+        if (cv && cv.dataset.capa) desenharCapa(cv, JSON.parse(cv.dataset.capa));
+      }
     });
 
     const vazio = $('[data-sets-vazio]');
@@ -283,27 +303,27 @@ function montarContato() {
 
   const canais = [
     PERFIL.whatsapp && {
-      icone: 'whatsapp', rotulo: 'WhatsApp', bruto: PERFIL.whatsapp,
+      campo: 'whatsapp', icone: 'whatsapp', rotulo: 'WhatsApp', bruto: PERFIL.whatsapp,
       valor: formatarTelefone(PERFIL.whatsapp),
       url: `https://wa.me/${PERFIL.whatsapp}`
     },
     PERFIL.instagram && {
-      icone: 'instagram', rotulo: 'Instagram', bruto: PERFIL.instagram,
+      campo: 'instagram', icone: 'instagram', rotulo: 'Instagram', bruto: PERFIL.instagram,
       valor: '@' + PERFIL.instagram,
       url: `https://instagram.com/${PERFIL.instagram}`
     },
     PERFIL.email && {
-      icone: 'email', rotulo: 'E-mail', bruto: PERFIL.email,
+      campo: 'email', icone: 'email', rotulo: 'E-mail', bruto: PERFIL.email,
       valor: PERFIL.email,
       url: `mailto:${PERFIL.email}`
     },
     PERFIL.soundcloud && {
-      icone: 'soundcloud', rotulo: 'SoundCloud', bruto: PERFIL.soundcloud,
+      campo: 'soundcloud', icone: 'soundcloud', rotulo: 'SoundCloud', bruto: PERFIL.soundcloud,
       valor: '/' + PERFIL.soundcloud,
       url: `https://soundcloud.com/${PERFIL.soundcloud}`
     },
     PERFIL.youtube && {
-      icone: 'youtube', rotulo: 'YouTube', bruto: PERFIL.youtube,
+      campo: 'youtube', icone: 'youtube', rotulo: 'YouTube', bruto: PERFIL.youtube,
       valor: PERFIL.youtube,
       url: `https://youtube.com/${PERFIL.youtube}`
     }
@@ -313,9 +333,14 @@ function montarContato() {
     // Canal ainda com o valor de exemplo do config.js: aparece como pendente
     // em vez de publicar um número ou um perfil que não existe e deixar o
     // cliente clicar no vazio. Vira link sozinho quando o valor for trocado.
-    if (ehExemplo(c.bruto)) return `
-      <span class="canal canal--pendente" aria-disabled="true">
-        <span class="canal-icone">${ICONES[c.icone]}</span>
+    //
+    // Sem aria-disabled: num <span> sem role ele não entrega nada — o papel
+    // é genérico e, da ARIA 1.2 em diante, aria-disabled deixou de ser estado
+    // global, então leitor de tela ignora. Quem informa é o próprio texto,
+    // que já é lido como "WhatsApp, a definir".
+    if (ehExemplo(c.campo, c.bruto)) return `
+      <span class="canal canal--pendente">
+        <span class="canal-icone" aria-hidden="true">${ICONES[c.icone]}</span>
         <span class="canal-txt">
           <span class="canal-rotulo mono">${c.rotulo}</span>
           <span class="canal-valor">a definir</span>
@@ -324,7 +349,7 @@ function montarContato() {
     `;
     return `
       <a class="canal" href="${c.url}" target="_blank" rel="noopener noreferrer">
-        <span class="canal-icone">${ICONES[c.icone]}</span>
+        <span class="canal-icone" aria-hidden="true">${ICONES[c.icone]}</span>
         <span class="canal-txt">
           <span class="canal-rotulo mono">${c.rotulo}</span>
           <span class="canal-valor">${c.valor}</span>
@@ -395,7 +420,7 @@ function ligarFormulario() {
 
     // Contato ainda com o valor de exemplo: não manda ninguém para um número
     // que não existe. Some sozinho quando o config.js for preenchido.
-    if (ehExemplo(PERFIL.whatsapp)) {
+    if (ehExemplo('whatsapp', PERFIL.whatsapp)) {
       mostrarAviso(aviso,
         'Site em demonstração: o canal de contato ainda não foi publicado, ' +
         'então a mensagem não foi enviada.');
@@ -669,7 +694,13 @@ function ligarPreloader() {
   if (!pre) return;
 
   const pct = $('[data-pct]', pre);
-  document.body.classList.add('travado');
+
+  // Se a rede de segurança do index.html já liberou a página (os módulos
+  // demoraram mais de 6 s), NÃO trava a rolagem de novo: o visitante já está
+  // vendo o conteúdo e ficaria preso sem entender o motivo.
+  if (!document.documentElement.hasAttribute('data-resgate')) {
+    document.body.classList.add('travado');
+  }
 
   let valor = 0;
   const timer = setInterval(() => {

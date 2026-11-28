@@ -52,17 +52,45 @@
      não importa nada, e por isso não falha junto com o que ele protege. -->
 <script>
   (function () {
+    var resgatado = false;
+
     function liberar() {
+      if (resgatado) return;
+      resgatado = true;
+
+      // Avisa o ui.js, caso ele ainda venha a carregar: sem esta marca ele
+      // voltaria a trancar a rolagem numa página que o visitante já está
+      // vendo, e ele ficaria preso sem entender por quê.
+      document.documentElement.setAttribute('data-resgate', '');
+
       var p = document.querySelector('[data-preloader]');
-      if (p && p.className.indexOf('fora') === -1) p.className += ' fora';
+      if (p) p.classList.add('fora');
       if (document.body) document.body.classList.remove('travado');
+
+      // Tirar a cortina NÃO basta. Todo o conteúdo da página nasce em
+      // opacity:0 por causa do [data-revela], e quem devolve a opacidade é
+      // justamente o ui.js — o módulo que pode não ter carregado. Sem esta
+      // parte, a página "resgatada" aparece quase em branco, que é pior do
+      // que a tela preta: parece site quebrado em vez de site carregando.
+      var ocultos = document.querySelectorAll('[data-revela]');
+      for (var i = 0; i < ocultos.length; i++) ocultos[i].classList.add('visivel');
     }
-    // falha de carregamento de script: libera na hora
+
+    // Falha de carregamento de script: é inequívoco, resgata na hora.
     window.addEventListener('error', function (e) {
       if (e && e.target && e.target.tagName === 'SCRIPT') liberar();
     }, true);
-    // qualquer outro motivo: libera depois de 6s
-    setTimeout(liberar, 6000);
+
+    // Qualquer outro motivo: 6 s. Mas SÓ se ainda houver o que resgatar.
+    // Sem esta checagem o resgate disparava também na página saudável e
+    // revelava as 24 seções de uma vez, matando a revelação no scroll seis
+    // segundos depois de abrir — um estrago silencioso, numa página que
+    // não tinha problema nenhum.
+    setTimeout(function () {
+      var p = document.querySelector('[data-preloader]');
+      if (p && p.classList.contains('fora')) return;   // caminho normal já cuidou
+      liberar();
+    }, 6000);
   })();
 </script>
 

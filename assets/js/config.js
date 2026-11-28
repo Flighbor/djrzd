@@ -35,18 +35,29 @@ export const PERFIL = {
 
 /* -------------------------------------------------------------
    1b. VALORES DE EXEMPLO
-   Enquanto um contato acima ainda estiver com o valor de exemplo
-   listado aqui, o site mostra aquele canal como "a definir" em vez
-   de publicar um número ou um perfil que não existe — melhor um
+   Enquanto um contato do PERFIL ainda for igual ao exemplo do MESMO
+   campo aqui embaixo, o site mostra aquele canal como "a definir" em
+   vez de publicar um número ou um perfil que não existe — melhor um
    canal visivelmente pendente do que um cliente clicando no vazio.
-   Trocou o valor no PERFIL, o canal volta a funcionar sozinho.
+   Trocou o valor no PERFIL, aquele canal volta a funcionar sozinho.
+
+   ⚠️  E SE O SEU CONTATO REAL FOR IGUAL A UM DESTES?
+   Repare que 'djrzd' é a sua própria alça de marca — é bem provável
+   que o seu @ de verdade seja exatamente esse. Se for, o canal ficaria
+   preso em "a definir" para sempre, e sem dar nenhuma pista do motivo.
+   A saída é apagar a linha correspondente aqui embaixo: campo que não
+   aparece nesta lista nunca é tratado como exemplo.
+
+   A comparação é por CAMPO, não contra uma lista solta: trocar o
+   instagram não destrava o soundcloud, e vice-versa.
    ------------------------------------------------------------- */
-export const EXEMPLOS = [
-  '5511999999999',
-  'contato@djrzd.com.br',
-  'djrzd',
-  '@djrzd'
-];
+export const EXEMPLOS = {
+  whatsapp:   '5511999999999',
+  email:      'contato@djrzd.com.br',
+  instagram:  'djrzd',
+  soundcloud: 'djrzd',
+  youtube:    '@djrzd'
+};
 
 /* -------------------------------------------------------------
    2. ESTILOS

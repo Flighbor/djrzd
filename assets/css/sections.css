@@ -544,11 +544,18 @@
    Vira link de novo sozinho assim que o contato real entrar no config. */
 .canal--pendente {
   cursor: default;
-  opacity: .62;
+  /* Tinha um `opacity: .62` aqui. Saiu: opacity multiplica no texto também e
+     derrubava o rótulo e o valor para ~3,1:1 contra o preto, num corpo de
+     ~11px — abaixo do mínimo AA de 4,5:1. E como hoje TODOS os canais estão
+     pendentes, era a seção de contato inteira ficando sub-AA. O que distingue
+     o canal pendente agora é o texto "a definir" e a ausência da seta, não
+     uma transparência que cega o resto. */
+  border-left: 2px solid var(--linha);
+  padding-left: calc(1.3rem - 2px);
 }
 .canal--pendente:hover {
   background: var(--preto);
-  padding-left: 1.3rem;
+  padding-left: calc(1.3rem - 2px);
 }
 .canal--pendente .canal-valor {
   font-family: var(--fonte-mono);
@@ -564,6 +571,10 @@
   transition: fill .3s var(--ease-suave);
 }
 .canal:hover .canal-icone { fill: var(--violeta); }
+/* Precisa vir DEPOIS da linha acima: as duas são (0,2,0) e o empate se
+   resolve por ordem. Sem isto, passar o mouse num canal que não é link
+   acendia o ícone de violeta, como se desse para clicar. */
+.canal--pendente:hover .canal-icone { fill: var(--cinza); }
 .canal-txt { flex: 1; min-width: 0; }
 .canal-rotulo {
   color: var(--cinza);
