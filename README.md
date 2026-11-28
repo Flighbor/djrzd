@@ -3,6 +3,12 @@
 Portfólio de DJ em HTML, CSS e JavaScript puros. Sem build, sem dependência,
 sem `node_modules`. Construído em cima do guia da marca v1 (`/marca`).
 
+**No ar:** <https://flighbor.github.io/djrzd/>
+**Repositório:** <https://github.com/Flighbor/djrzd>
+
+Qualquer `git push` na branch `main` republica o site sozinho, em um ou dois
+minutos. Não existe passo de build para rodar.
+
 ---
 
 ## Rodar na sua máquina
@@ -93,23 +99,54 @@ Tem um campo-isca invisível contra robô de spam. Não mexa nele.
 
 ---
 
-## Publicar
+## Trabalhar de outra máquina
 
-É um site estático: sobe em qualquer lugar, de graça.
+```powershell
+git clone https://github.com/Flighbor/djrzd.git
+cd djrzd
+powershell -ExecutionPolicy Bypass -File servir.ps1
+```
 
-- **Netlify / Vercel** — arraste a pasta inteira na interface. Pronto.
-- **GitHub Pages** — `git init`, suba o repositório, ative Pages na branch `main`.
-- **Hospedagem comum** — jogue tudo por FTP na raiz. Não precisa de PHP nem banco.
+O `servir.ps1` **vai junto no repositório**, de propósito — sem ele a outra
+máquina ficaria sem servidor local, e o site não abre com dois cliques
+(`file://` não executa ES modules nem Web Audio).
 
-Antes de publicar:
+Para publicar uma mudança:
 
-1. Preencha os `« TROCAR »` do `config.js`.
-2. Troque a imagem de compartilhamento em `index.html`
-   (`og:image`) se quiser uma capa própria.
-3. Se tiver domínio, ajuste `og:url` e considere adicionar um
-   `sitemap.xml` — o site é uma página só, então é opcional.
+```powershell
+git add -A
+git commit -m "o que mudou"
+git push
+```
 
-**Não suba o `servir.ps1`** — ele só serve para desenvolvimento local.
+Em um ou dois minutos o <https://flighbor.github.io/djrzd/> já reflete.
+
+Se as duas máquinas forem mexer no projeto, puxe antes de começar:
+`git pull`.
+
+---
+
+## Publicar em outro lugar
+
+O site é estático e não depende do GitHub. Se um dia quiser trocar:
+
+- **Netlify / Vercel** — rode `preparar-publicacao.ps1` e arraste a pasta
+  `publicar/` que ele gera. Ela sai sem o `marca/`, sem o `servir.ps1` e sem
+  a documentação — só o que o site precisa.
+- **Hospedagem comum** — mesma pasta `publicar/`, por FTP na raiz. Não precisa
+  de PHP nem banco.
+- **Domínio próprio** — dá para apontar no próprio GitHub Pages, em
+  Settings → Pages → Custom domain.
+
+Pendências que valem antes de divulgar para cliente:
+
+1. Preencher os `« TROCAR »` do `config.js` — enquanto estiverem com o valor
+   de exemplo, os canais de contato aparecem como **"a definir"** em vez de
+   publicarem um telefone que não existe.
+2. Subir os MP3 em `assets/audio/`.
+3. `og:image` hoje usa caminho relativo: o site funciona, mas ao colar o link
+   no WhatsApp não aparece miniatura. Para a prévia funcionar, troque por
+   URL absoluta — `https://flighbor.github.io/djrzd/assets/img/capa-set-vol01.png`.
 
 ---
 
