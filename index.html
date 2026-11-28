@@ -9,13 +9,26 @@
 <meta name="theme-color" content="#0B0B0E">
 <meta name="author" content="DJ Resende">
 
-<!-- Compartilhamento -->
+<!-- Compartilhamento.
+     A og:image PRECISA ser URL absoluta: robô de link (WhatsApp, Instagram,
+     Facebook) não resolve caminho relativo, e sem isso o link colado numa
+     conversa aparece sem miniatura nenhuma. Se um dia o site mudar de
+     endereço, esta URL e a og:url têm que mudar junto. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="DJ Resende · RZD">
+<meta property="og:url" content="https://flighbor.github.io/djrzd/">
 <meta property="og:title" content="DJ Resende · RZD">
 <meta property="og:description" content="Open format de verdade: funk, eletrônica, pop e o que mais a pista pedir. Ouça os sets.">
-<meta property="og:image" content="assets/img/capa-set-vol01.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://flighbor.github.io/djrzd/assets/img/capa-set-vol01.png">
+<meta property="og:image:width" content="3000">
+<meta property="og:image:height" content="3000">
+<meta property="og:image:alt" content="Capa do RZD Sessions Vol. 01: o degrau da marca em preto sobre violeta.">
+<!-- A capa é quadrada (3000x3000). No WhatsApp e no Facebook ela aparece
+     inteira; o X/Twitter cortaria para 1.91:1 e decepa o título de cima e de
+     baixo, por isso aqui o card é "summary", que respeita o quadrado. -->
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://flighbor.github.io/djrzd/">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/perfil-violeta.png">

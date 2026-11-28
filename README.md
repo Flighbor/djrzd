@@ -144,9 +144,15 @@ Pendências que valem antes de divulgar para cliente:
    de exemplo, os canais de contato aparecem como **"a definir"** em vez de
    publicarem um telefone que não existe.
 2. Subir os MP3 em `assets/audio/`.
-3. `og:image` hoje usa caminho relativo: o site funciona, mas ao colar o link
-   no WhatsApp não aparece miniatura. Para a prévia funcionar, troque por
-   URL absoluta — `https://flighbor.github.io/djrzd/assets/img/capa-set-vol01.png`.
+3. ~~`og:image` com caminho relativo~~ — **feito**. As meta tags de
+   compartilhamento usam URL absoluta, então colar o link numa conversa já
+   gera miniatura.
+
+   ⚠️ **Se o site mudar de endereço** (domínio próprio, outra hospedagem),
+   três lugares no `index.html` apontam para `flighbor.github.io/djrzd` e
+   precisam mudar junto: `og:url`, `og:image` e o `<link rel="canonical">`.
+   Esquecer disso faz a miniatura sumir e o canonical apontar para o site
+   antigo — nada quebra na tela, por isso passa despercebido.
 
 ---
 
