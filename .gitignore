@@ -1,0 +1,24 @@
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# editores
+.vscode/
+.idea/
+*.swp
+
+# Saída gerada pelo preparar-publicacao.ps1.
+# É resultado, não fonte: se refaz com um comando, então não vai pro repo.
+publicar/
+
+# NOTA — o servir.ps1 e o .claude/launch.json ficavam ignorados aqui.
+# Foram liberados de propósito: sem eles, ao clonar o projeto em outra
+# máquina você ficaria sem servidor local, e o site não abre por file://
+# (ES modules e Web Audio exigem http://). Eles vão pro repositório.
+# Que eles fiquem acessíveis no GitHub Pages não é problema: o servir.ps1
+# é um servidor de desenvolvimento, não carrega segredo nenhum.
+
+# Áudio pesado: descomente se não quiser versionar os sets.
+# Lembre que o GitHub tem limite de 100 MB por arquivo.
+# assets/audio/*.mp3

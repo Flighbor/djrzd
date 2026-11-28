@@ -1,0 +1,76 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+:root{--preto:#0B0B0E;--volt:#9B6BFF;--osso:#F1F0EA;--fumaca:#1C1C22;--cinza:#8B8B94;--linha:#2A2A31}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;overflow:hidden}
+body{font-family:Unbounded,sans-serif;color:var(--osso);-webkit-font-smoothing:antialiased}
+.art{position:relative;width:100%;height:100%;overflow:hidden;background:var(--preto)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.20;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.abs{position:absolute}
+svg{display:block}
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--volt);box-shadow:0 0 .8em var(--volt);margin-right:.7em;vertical-align:.05em}
+.fit{display:inline-block;white-space:nowrap}
+.out{color:transparent;-webkit-text-stroke:3px var(--osso)}
+.wm{font-weight:900;letter-spacing:-.015em;line-height:1;white-space:nowrap}
+.wm .dj{font-weight:300;margin-right:.22em}
+ html,body{width:1920px;height:1240px} .art{background:var(--preto)}</style></head>
+<body><div class="art" style="padding:64px;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:20px">
+<div class="mono" style="grid-column:1/-1;display:flex;justify-content:space-between;font-size:20px;color:var(--cinza);padding-bottom:10px">
+ <span style="color:var(--osso)">DJ Resende — Identidade visual</span><span>v1 · 10.2026</span></div>
+<div style="background:#0f0f13;border:2px solid var(--linha);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:30px">
+ <div class="abs mono" style="left:24px;top:22px;font-size:15px;color:var(--cinza)">01 · Logo principal</div>
+ <div style="width:560px;filter:drop-shadow(0 0 30px rgba(155,107,255,.3))"><svg class="" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg"><g fill="#9B6BFF">
+<path d="M0 0H24V120H0Z"/>
+<path fill-rule="evenodd" d="M0 0H64A36 36 0 0 1 64 72H0Z M24 24H64A12 12 0 0 1 64 48H24Z"/>
+<path d="M40 72H66L100 120H74Z"/>
+<g transform="translate(116 0)"><path d="M0 0H100V24H0Z"/><path d="M0 96H100V120H0Z"/>
+<path d="M60 28H100V41H60Z"/><path d="M40 45H80V58H40Z"/><path d="M20 62H60V75H20Z"/><path d="M0 79H40V92H0Z"/></g>
+<path fill-rule="evenodd" transform="translate(232 0)" d="M0 0H48A60 60 0 0 1 48 120H0Z M24 24H48A36 36 0 0 1 48 96H24Z"/>
+</g></svg></div>
+ <div class="fit" data-fit="560" style="font-weight:500;font-size:30px;letter-spacing:.62em;margin-right:-.62em">DJ RESENDE</div>
+</div>
+<div style="background:#9B6BFF;position:relative;display:flex;align-items:center;justify-content:center">
+ <div class="abs mono" style="left:24px;top:22px;font-size:15px;color:#0B0B0E">02 · Monograma</div>
+ <div style="width:380px"><svg class="" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg"><g fill="#0B0B0E">
+<path d="M0 0H24V120H0Z"/>
+<path fill-rule="evenodd" d="M0 0H64A36 36 0 0 1 64 72H0Z M24 24H64A12 12 0 0 1 64 48H24Z"/>
+<path d="M40 72H66L100 120H74Z"/>
+<g transform="translate(116 0)"><path d="M0 0H100V24H0Z"/><path d="M0 96H100V120H0Z"/>
+<path d="M60 28H100V41H60Z"/><path d="M40 45H80V58H40Z"/><path d="M20 62H60V75H20Z"/><path d="M0 79H40V92H0Z"/></g>
+<path fill-rule="evenodd" transform="translate(232 0)" d="M0 0H48A60 60 0 0 1 48 120H0Z M24 24H48A36 36 0 0 1 48 96H24Z"/>
+</g></svg></div>
+</div>
+<div style="background:#F1F0EA;position:relative;display:flex;align-items:center;justify-content:center;color:#0B0B0E">
+ <div class="abs mono" style="left:24px;top:22px;font-size:15px;color:#666">03 · Nome por extenso</div>
+ <div class="wm" style="font-size:52px"><span class="dj">DJ</span>RESENDE</div>
+</div>
+<div style="border:2px solid var(--linha);padding:24px;display:flex;flex-direction:column;gap:18px">
+ <div class="mono" style="font-size:15px;color:var(--cinza)">04 · Cores</div>
+ <div style="flex:1;display:flex;gap:12px"><div style="flex:1;background:#0B0B0E;border:2px solid #2a2a31;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#F1F0EA">
+<div style="font-weight:800;font-size:22px">Preto Grave</div><div class="mono" style="font-size:15px;margin-top:6px;opacity:.8">#0B0B0E</div></div><div style="flex:1;background:#9B6BFF;border:2px solid #2a2a31;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#0B0B0E">
+<div style="font-weight:800;font-size:22px">Violeta</div><div class="mono" style="font-size:15px;margin-top:6px;opacity:.8">#9B6BFF</div></div><div style="flex:1;background:#F1F0EA;border:2px solid #2a2a31;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#0B0B0E">
+<div style="font-weight:800;font-size:22px">Osso</div><div class="mono" style="font-size:15px;margin-top:6px;opacity:.8">#F1F0EA</div></div><div style="flex:1;background:#1C1C22;border:2px solid #2a2a31;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#F1F0EA">
+<div style="font-weight:800;font-size:22px">Fumaça</div><div class="mono" style="font-size:15px;margin-top:6px;opacity:.8">#1C1C22</div></div></div>
+</div>
+<div style="border:2px solid var(--linha);padding:24px;display:flex;flex-direction:column;justify-content:space-between">
+ <div class="mono" style="font-size:15px;color:var(--cinza)">05 · Tipografia</div>
+ <div><div style="font-weight:900;font-size:64px;line-height:1">Aa</div><div style="font-size:20px;margin-top:8px">Unbounded <span style="color:var(--cinza)">— títulos</span></div></div>
+ <div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:40px">Aa 0123</div><div style="font-size:20px;margin-top:8px">JetBrains Mono <span style="color:var(--cinza)">— infos</span></div></div>
+</div>
+<div style="border:2px solid var(--linha);padding:24px;display:flex;flex-direction:column;justify-content:space-between">
+ <div class="mono" style="font-size:15px;color:var(--cinza)">06 · O degrau</div>
+ <svg class="" style="width:200px" viewBox="0 0 100 64" xmlns="http://www.w3.org/2000/svg"><g fill="#9B6BFF">
+<path d="M60 0H100V13H60Z"/><path d="M40 17H80V30H40Z"/><path d="M20 34H60V47H20Z"/><path d="M0 51H40V64H0Z"/></g></svg>
+ <div style="font-size:19px;line-height:1.5;font-weight:300">As 4 barras do Z são um equalizador. Use soltas como divisor, padrão de fundo ou animação no ritmo.</div>
+</div>
+<div class="grain"></div></div><script>
+document.fonts.ready.then(()=>{
+  document.querySelectorAll('[data-fit]').forEach(el=>{
+    const alvo=+el.dataset.fit; let fs=parseFloat(getComputedStyle(el).fontSize);
+    for(let i=0;i<4;i++){const w=el.getBoundingClientRect().width; fs*=alvo/w; el.style.fontSize=fs+'px';}
+  });
+  document.body.dataset.ok=1;
+});
+</script></body></html>

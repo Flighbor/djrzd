@@ -1,0 +1,704 @@
+/* =============================================================
+   RZD · sections.css
+   Layout específico de cada bloco da página.
+   ============================================================= */
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(7rem, 14vh, 10rem) clamp(3rem, 8vh, 5rem);
+  overflow: hidden;
+}
+
+.hero-fundo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-brilho-1 {
+  width: 50vw; height: 50vw;
+  max-width: 680px; max-height: 680px;
+  top: -12%; right: -8%;
+  background: var(--v-30);
+  opacity: .55;
+}
+.hero-brilho-2 {
+  width: 40vw; height: 40vw;
+  max-width: 520px; max-height: 520px;
+  bottom: -14%; left: -10%;
+  background: var(--v-15);
+}
+
+/* Canvas do equalizador de fundo — reage ao áudio */
+.hero-canvas {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 46%;
+  z-index: 0;
+  opacity: .5;
+  mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  align-items: flex-start;
+}
+
+/* Logo RZD gigante */
+.hero-logo {
+  width: min(100%, 940px);
+  filter: drop-shadow(0 0 60px var(--v-30));
+}
+.hero-logo svg { width: 100%; height: auto; }
+
+/* As 4 barras do Z recebem a altura do áudio via --nivel (0 a 1) */
+.z-barra {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(var(--nivel, 1));
+  transition: transform .09s linear;
+}
+
+.hero-nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: clamp(.85rem, .35rem + 1.9vw, 2rem);
+  letter-spacing: .58em;
+  margin-right: -.58em;
+  color: var(--osso);
+  line-height: 1;
+}
+
+.hero-linha {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.hero-frase {
+  font-size: var(--t-lead);
+  font-weight: 300;
+  line-height: 1.5;
+  max-width: 46ch;
+  color: var(--cinza);
+}
+.hero-frase b {
+  color: var(--osso);
+  font-weight: 600;
+}
+
+.hero-acoes {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+/* Indicador de scroll */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .7rem;
+  color: var(--cinza);
+}
+.hero-scroll-trilho {
+  width: 1px;
+  height: 46px;
+  background: var(--linha);
+  overflow: hidden;
+  position: relative;
+}
+.hero-scroll-trilho::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 40%;
+  background: var(--violeta);
+  animation: desce 2.1s var(--ease-suave) infinite;
+}
+@keyframes desce {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(260%); }
+}
+@media (max-height: 680px) {
+  .hero-scroll { display: none; }
+}
+
+/* ---------- SETS ---------- */
+.sets { background: var(--preto); }
+
+.sets-vazio {
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--cinza);
+  border: 1px dashed var(--linha);
+}
+
+/* Faixa larga com o visualizador grande */
+.palco {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border: 1px solid var(--linha);
+  background:
+    radial-gradient(ellipse 90% 140% at 50% 120%, var(--v-15), transparent 65%),
+    var(--carvao);
+  overflow: hidden;
+}
+.palco-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--linha);
+  color: var(--cinza);
+  flex-wrap: wrap;
+}
+.palco-canvas {
+  width: 100%;
+  height: clamp(160px, 26vw, 300px);
+  display: block;
+}
+.palco-rodape {
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid var(--linha);
+  color: var(--cinza);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+/* ---------- ESTILOS ---------- */
+.estilos { background: var(--carvao); }
+
+/* Palavra gigante que troca no hover da lista */
+.estilos-palco {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .estilos-palco { grid-template-columns: 1.15fr .85fr; }
+}
+
+.estilos-lista { border-top: 1px solid var(--linha); }
+
+.estilo-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(.8rem, 2vw, 1.6rem);
+  width: 100%;
+  padding: clamp(1rem, 2.4vw, 1.6rem) 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  transition: padding-inline .4s var(--ease-saida), border-color .4s var(--ease-suave);
+}
+.estilo-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--v-08), transparent 70%);
+  opacity: 0;
+  transition: opacity .4s var(--ease-suave);
+}
+.estilo-item:hover,
+.estilo-item.ativo {
+  padding-inline: clamp(.6rem, 1.6vw, 1.2rem);
+  border-color: var(--v-50);
+}
+.estilo-item:hover::before,
+.estilo-item.ativo::before { opacity: 1; }
+
+.estilo-n { color: var(--violeta); }
+.estilo-nome {
+  font-size: clamp(1.15rem, .8rem + 1.6vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+.estilo-bpm {
+  color: var(--cinza);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.estilo-item:hover .estilo-bpm,
+.estilo-item.ativo .estilo-bpm { color: var(--violeta); }
+
+/* Painel que descreve o estilo em foco */
+.estilo-painel {
+  position: sticky;
+  top: 7rem;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border: 1px solid var(--linha);
+  background: var(--preto);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-height: 300px;
+}
+.estilo-painel-fundo {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 90px;
+  opacity: .25;
+  pointer-events: none;
+}
+.estilo-painel-nome {
+  font-size: clamp(1.6rem, 1rem + 2.4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+.estilo-painel-texto {
+  color: var(--cinza);
+  line-height: 1.7;
+  font-size: .98rem;
+}
+.estilo-painel-dados {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--linha);
+}
+.dado-rotulo {
+  color: var(--cinza);
+  display: block;
+  margin-bottom: .3rem;
+}
+.dado-valor {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--violeta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- SOBRE ---------- */
+.sobre { background: var(--preto); }
+
+.sobre-grade {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .sobre-grade { grid-template-columns: .9fr 1.1fr; }
+}
+
+/* Vinil girando — substitui a foto que ainda não existe */
+.vinil {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.vinil-disco {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 20deg,
+      transparent 0 8%, rgba(255,255,255,.07) 13%,
+      transparent 19% 58%, rgba(255,255,255,.05) 63%,
+      transparent 69%),
+    repeating-radial-gradient(circle at 50% 50%,
+      transparent 0 2px, rgba(255,255,255,.022) 2px 3px),
+    #0d0d10;
+  box-shadow:
+    0 0 0 1px var(--linha),
+    0 30px 80px rgba(0, 0, 0, .7),
+    0 0 120px var(--v-15);
+  animation: gira 9s linear infinite;
+  animation-play-state: paused;
+}
+.vinil.rodando .vinil-disco { animation-play-state: running; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+.vinil-selo {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: var(--violeta);
+  display: grid;
+  place-items: center;
+  padding: 18%;
+  box-shadow: 0 0 40px var(--v-30);
+}
+.vinil-selo svg { width: 100%; height: auto; }
+.vinil-furo {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 3.5%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: var(--preto);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.sobre-texto p {
+  color: var(--cinza);
+  line-height: 1.75;
+  font-size: var(--t-corpo);
+}
+.sobre-texto p + p { margin-top: 1.1rem; }
+.sobre-texto strong {
+  color: var(--osso);
+  font-weight: 600;
+}
+
+.sobre-lead {
+  font-size: var(--t-lead) !important;
+  color: var(--osso) !important;
+  font-weight: 300;
+  line-height: 1.55 !important;
+  margin-bottom: 1.8rem;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  background: var(--linha);
+  border: 1px solid var(--linha);
+}
+.numero {
+  background: var(--preto);
+  padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.1rem, 2.4vw, 1.8rem);
+}
+.numero-valor {
+  font-size: clamp(1.8rem, 1rem + 2.6vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--violeta);
+  font-variant-numeric: tabular-nums;
+}
+.numero-rotulo {
+  color: var(--cinza);
+  margin-top: .55rem;
+  display: block;
+}
+
+/* ---------- SERVIÇOS ---------- */
+.servicos { background: var(--carvao); }
+
+.servicos-grade {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  background: var(--linha);
+  border: 1px solid var(--linha);
+}
+.servico {
+  position: relative;
+  background: var(--carvao);
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-height: 230px;
+  transition: background .4s var(--ease-suave);
+}
+.servico:hover { background: var(--fumaca); }
+.servico::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--violeta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease-saida);
+}
+.servico:hover::after { transform: scaleX(1); }
+
+.servico-icone {
+  width: 34px;
+  margin-bottom: .6rem;
+}
+.servico h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.servico p {
+  color: var(--cinza);
+  font-size: .93rem;
+  line-height: 1.65;
+}
+.servico-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.servico-tag {
+  padding: .25rem .6rem;
+  border: 1px solid var(--linha);
+  color: var(--cinza);
+  font-family: var(--fonte-mono);
+  font-size: .6rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Faixa de "o que vai junto" */
+.inclui {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--linha);
+  background: var(--preto);
+  align-items: center;
+}
+.inclui-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--cinza);
+}
+.inclui-item svg {
+  width: 15px; height: 15px;
+  stroke: var(--violeta);
+  flex-shrink: 0;
+}
+
+/* ---------- CONTATO ---------- */
+.contato {
+  position: relative;
+  background: var(--preto);
+  overflow: hidden;
+}
+.contato-brilho {
+  width: 60vw; height: 60vw;
+  max-width: 760px; max-height: 760px;
+  top: -25%; left: 50%;
+  transform: translateX(-50%);
+  background: var(--v-15);
+  opacity: .7;
+}
+
+.contato-grade {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .contato-grade { grid-template-columns: .85fr 1.15fr; }
+}
+
+.contato-canais {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--linha);
+  border: 1px solid var(--linha);
+}
+.canal {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.3rem;
+  background: var(--preto);
+  transition: background .3s var(--ease-suave), padding-left .3s var(--ease-saida);
+}
+.canal:hover {
+  background: var(--violeta-fundo);
+  padding-left: 1.7rem;
+}
+
+/* Canal ainda com o valor de exemplo do config.js. Fica no lugar certo, com
+   ícone e rótulo, mas não é link e não exibe número nenhum — melhor um canal
+   assumidamente pendente do que um cliente clicando e caindo no vazio.
+   Vira link de novo sozinho assim que o contato real entrar no config. */
+.canal--pendente {
+  cursor: default;
+  opacity: .62;
+}
+.canal--pendente:hover {
+  background: var(--preto);
+  padding-left: 1.3rem;
+}
+.canal--pendente .canal-valor {
+  font-family: var(--fonte-mono);
+  font-size: var(--t-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+.canal-icone {
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  fill: var(--cinza);
+  transition: fill .3s var(--ease-suave);
+}
+.canal:hover .canal-icone { fill: var(--violeta); }
+.canal-txt { flex: 1; min-width: 0; }
+.canal-rotulo {
+  color: var(--cinza);
+  display: block;
+  margin-bottom: .15rem;
+}
+.canal-valor {
+  font-weight: 600;
+  font-size: .98rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.canal-seta {
+  width: 13px; height: 13px;
+  stroke: var(--cinza);
+  flex-shrink: 0;
+  transition: transform .3s var(--ease-saida), stroke .3s var(--ease-suave);
+}
+.canal:hover .canal-seta {
+  transform: translate(3px, -3px);
+  stroke: var(--violeta);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid var(--linha);
+  background: var(--carvao);
+}
+.form-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: .3rem;
+}
+.form-nota {
+  color: var(--cinza);
+  max-width: 34ch;
+  line-height: 1.55;
+  font-size: .75rem;
+  font-family: var(--fonte-mono);
+  letter-spacing: .06em;
+  text-transform: none;
+}
+.form-aviso {
+  display: none;
+  padding: .85rem 1rem;
+  border: 1px solid var(--v-50);
+  background: var(--violeta-fundo);
+  color: var(--violeta);
+  font-family: var(--fonte-mono);
+  font-size: var(--t-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.form-aviso.aparece { display: block; }
+
+/* Caminho manual quando o navegador não deixa abrir o WhatsApp sozinho */
+.aviso-link {
+  color: var(--osso);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.aviso-link:hover { color: var(--violeta-claro); }
+
+/* ---------- RODAPÉ ---------- */
+.rodape {
+  border-top: 1px solid var(--linha);
+  background: var(--carvao);
+  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+}
+.rodape-topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2rem, 5vw, 4rem);
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--linha);
+}
+.rodape-marca { max-width: 30ch; }
+.rodape-marca svg {
+  width: clamp(140px, 24vw, 210px);
+  height: auto;
+  margin-bottom: 1.2rem;
+}
+.rodape-marca p {
+  color: var(--cinza);
+  line-height: 1.65;
+  font-size: .92rem;
+}
+
+.rodape-colunas {
+  display: flex;
+  gap: clamp(2rem, 6vw, 5rem);
+  flex-wrap: wrap;
+}
+.rodape-col h4 {
+  color: var(--cinza);
+  font-family: var(--fonte-mono);
+  font-size: var(--t-mono);
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+.rodape-col a {
+  display: block;
+  color: var(--osso);
+  padding-block: .35rem;
+  font-size: .95rem;
+  transition: color .25s var(--ease-suave), transform .25s var(--ease-saida);
+}
+.rodape-col a:hover {
+  color: var(--violeta);
+  transform: translateX(4px);
+}
+/* alvo de toque: 35.5px é pouco para o dedo */
+@media (pointer: coarse) {
+  .rodape-col a { padding-block: .62rem; }
+}
+
+.rodape-base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.75rem;
+  color: var(--cinza);
+}
+.rodape-base a { color: var(--cinza); transition: color .25s; }
+.rodape-base a:hover { color: var(--violeta); }

@@ -1,0 +1,17 @@
+# Normaliza quebra de linha. Sem isto, editar o projeto em outra máquina
+# faz o Git marcar arquivos inteiros como alterados só porque o Windows
+# usa CRLF e o resto do mundo usa LF — o diff vira lixo e some a mudança
+# de verdade no meio.
+* text=auto eol=lf
+
+# PowerShell fica com CRLF: é o que o Windows espera nativamente.
+*.ps1 text eol=crlf
+
+# Binários: nunca converter.
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary

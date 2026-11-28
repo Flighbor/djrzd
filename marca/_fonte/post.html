@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+:root{--preto:#0B0B0E;--volt:#9B6BFF;--osso:#F1F0EA;--fumaca:#1C1C22;--cinza:#8B8B94;--linha:#2A2A31}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;overflow:hidden}
+body{font-family:Unbounded,sans-serif;color:var(--osso);-webkit-font-smoothing:antialiased}
+.art{position:relative;width:100%;height:100%;overflow:hidden;background:var(--preto)}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.20;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.abs{position:absolute}
+svg{display:block}
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--volt);box-shadow:0 0 .8em var(--volt);margin-right:.7em;vertical-align:.05em}
+.fit{display:inline-block;white-space:nowrap}
+.out{color:transparent;-webkit-text-stroke:3px var(--osso)}
+.wm{font-weight:900;letter-spacing:-.015em;line-height:1;white-space:nowrap}
+.wm .dj{font-weight:300;margin-right:.22em}
+ html,body{width:1080px;height:1350px} </style></head>
+<body><div class="art">
+<div class="abs" style="left:-150px;top:120px;width:1380px;height:760px;background:radial-gradient(closest-side,rgba(155,107,255,.20),transparent)"></div>
+<div class="abs mono" style="top:64px;left:72px;right:72px;display:flex;justify-content:space-between;font-size:22px;color:var(--cinza)">
+ <span>RZD — 001</span><span style="color:var(--osso)"><i class="dot"></i>AGENDA ABERTA</span></div>
+<div class="abs" style="left:72px;right:72px;top:122px;height:2px;background:var(--linha)"></div>
+<div class="abs" style="left:72px;top:250px;width:936px;filter:drop-shadow(0 0 40px rgba(155,107,255,.35))"><svg class="" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg"><g fill="#9B6BFF">
+<path d="M0 0H24V120H0Z"/>
+<path fill-rule="evenodd" d="M0 0H64A36 36 0 0 1 64 72H0Z M24 24H64A12 12 0 0 1 64 48H24Z"/>
+<path d="M40 72H66L100 120H74Z"/>
+<g transform="translate(116 0)"><path d="M0 0H100V24H0Z"/><path d="M0 96H100V120H0Z"/>
+<path d="M60 28H100V41H60Z"/><path d="M40 45H80V58H40Z"/><path d="M20 62H60V75H20Z"/><path d="M0 79H40V92H0Z"/></g>
+<path fill-rule="evenodd" transform="translate(232 0)" d="M0 0H48A60 60 0 0 1 48 120H0Z M24 24H48A36 36 0 0 1 48 96H24Z"/>
+</g></svg></div>
+<div class="abs" style="left:72px;top:690px;right:72px">
+ <div style="font-weight:300;font-size:58px;line-height:1.1">Prazer,</div>
+ <div class="wm fit" data-fit="936" style="font-size:100px;margin-top:14px"><span class="dj">DJ</span>RESENDE</div>
+ <div class="mono" style="margin-top:34px;font-size:26px;color:var(--volt);font-weight:700">A.K.A. RZD</div>
+</div>
+<div class="abs" style="left:72px;right:72px;bottom:150px;display:flex;align-items:flex-end;justify-content:space-between">
+ <svg class="" style="width:120px" viewBox="0 0 100 64" xmlns="http://www.w3.org/2000/svg"><g fill="#9B6BFF">
+<path d="M60 0H100V13H60Z"/><path d="M40 17H80V30H40Z"/><path d="M20 34H60V47H20Z"/><path d="M0 51H40V64H0Z"/></g></svg>
+ <div class="mono" style="text-align:right;font-size:24px;line-height:1.7;color:var(--cinza)">Sets · Eventos · Festas<br><span style="color:var(--osso)">Booking na DM ↗</span></div>
+</div>
+<div class="abs" style="left:72px;right:72px;bottom:110px;height:2px;background:var(--linha)"></div>
+<div class="abs mono" style="left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;font-size:20px;color:#55555e">
+ <span>DJ RESENDE</span><span>2026</span></div>
+<div class="grain"></div></div><script>
+document.fonts.ready.then(()=>{
+  document.querySelectorAll('[data-fit]').forEach(el=>{
+    const alvo=+el.dataset.fit; let fs=parseFloat(getComputedStyle(el).fontSize);
+    for(let i=0;i<4;i++){const w=el.getBoundingClientRect().width; fs*=alvo/w; el.style.fontSize=fs+'px';}
+  });
+  document.body.dataset.ok=1;
+});
+</script></body></html>
