@@ -14,7 +14,8 @@ class Player {
   constructor() {
     this.lista = [];        // faixas visíveis (respeita o filtro)
     this.todas = [];        // catálogo completo
-    this.indice = -1;
+    this.indice = -1;       // posição da faixa atual em `lista` (-1 = fora do filtro)
+    this.atual = null;      // a faixa carregada, esteja ou não à vista
 
     this.ctx = null;
     this.analisador = null;
@@ -99,37 +100,47 @@ class Player {
   }
 
   /** Troca a lista de reprodução (usado pelos filtros de estilo). */
+  /**
+   * Troca a lista de reprodução (usado pelos filtros de estilo).
+   *
+   * A faixa que está tocando NÃO depende da lista: se o filtro novo deixa
+   * ela de fora, ela continua tocando (e o player continua mostrando ela).
+   * Antes, a faixa atual era lida de lista[indice]; filtrar para outro
+   * estilo zerava o índice, o player "esquecia" o que estava tocando e o
+   * botão de pausa passava a disparar a 1ª faixa do filtro por cima.
+   */
   definirLista(faixas) {
-    const atual = this.faixa;
     this.lista = faixas.slice();
-    // mantém o índice apontando para a faixa que já estava tocando
-    this.indice = atual ? this.lista.findIndex(f => f.id === atual.id) : -1;
+    this.indice = this.atual ? this.lista.findIndex(f => f.id === this.atual.id) : -1;
   }
 
   get faixa() {
-    return this.indice >= 0 ? this.lista[this.indice] : null;
+    return this.atual;
   }
 
   /* ---------- Reprodução ---------- */
 
   async tocarId(id) {
-    let i = this.lista.findIndex(f => f.id === id);
-    if (i === -1) {
-      // a faixa está fora do filtro atual: volta ao catálogo inteiro
-      this.lista = this.todas.slice();
-      i = this.lista.findIndex(f => f.id === id);
-    }
-    if (i === -1) return;
+    if (this.atual && this.atual.id === id) { this.alternar(); return; }
 
-    if (i === this.indice) { this.alternar(); return; }
-    await this.tocarIndice(i);
+    const i = this.lista.findIndex(f => f.id === id);
+    if (i !== -1) { await this.tocarIndice(i); return; }
+
+    // fora do filtro atual: toca assim mesmo, sem mexer na lista
+    const faixa = this.todas.find(f => f.id === id);
+    if (faixa) await this._tocar(faixa, -1);
   }
 
   async tocarIndice(i) {
     if (!this.lista.length) return;
-    this.indice = (i + this.lista.length) % this.lista.length;
+    const n = this.lista.length;
+    const indice = (i % n + n) % n;
+    await this._tocar(this.lista[indice], indice);
+  }
 
-    const faixa = this.faixa;
+  async _tocar(faixa, indice) {
+    this.atual = faixa;
+    this.indice = indice;
     const meuToken = ++this.token;
 
     this._garantirContexto();
@@ -208,12 +219,15 @@ class Player {
 
   pausar() {
     if (!this.tocando) return;
+
+    // Lê a posição ANTES de marcar como parado: com tocando=false o getter
+    // `posicao` devolve o synthPos congelado (0), e a prévia voltava do zero.
+    if (this.modo === 'sintetizado') this.synthPos = this.posicao;
     this.tocando = false;
 
     if (this.modo === 'arquivo') {
       this.audio.pause();
     } else if (this.modo === 'sintetizado') {
-      this.synthPos = this.posicao;
       this.synth.parar();
     }
 
@@ -237,11 +251,13 @@ class Player {
     this._emitirMudou();
   }
 
+  // Faixa fora do filtro (indice -1): "próxima" entra pela 1ª da lista
+  // visível e "anterior" pela última.
   proxima() { this.tocarIndice(this.indice + 1); }
   anterior() {
-    // antes de 4 s, "anterior" volta ao início da faixa atual
+    // depois de 4 s, "anterior" volta ao início da faixa atual
     if (this.posicao > 4) { this.buscar(0); return; }
-    this.tocarIndice(this.indice - 1);
+    this.tocarIndice(this.indice === -1 ? -1 : this.indice - 1);
   }
 
   buscar(fracao) {
@@ -331,6 +347,16 @@ class Player {
     if (this.raf) return;
     const passo = () => {
       this._emitirTempo();
+
+      // A prévia sintetizada não tem evento 'ended' como o <audio>: sem
+      // isto ela tocava para sempre com o cronômetro parado no fim.
+      if (this.tocando && this.modo === 'sintetizado' &&
+          this.duracao > 0 && this.posicao >= this.duracao) {
+        this.raf = null;
+        this.proxima();
+        return;
+      }
+
       if (this.tocando) {
         this.raf = requestAnimationFrame(passo);
       } else {

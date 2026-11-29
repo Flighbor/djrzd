@@ -410,10 +410,15 @@
 .servicos-grade {
   display: grid;
   gap: 1px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  /* Colunas fixas em 1 → 2 → 4, e não auto-fit: são 4 cards, e o auto-fit
+     caía em 3 colunas nas telas médias, deixando "Corporativo" sozinho na
+     segunda linha com um buraco cinza do lado. 1, 2 e 4 dividem 4 sem sobra. */
+  grid-template-columns: 1fr;
   background: var(--linha);
   border: 1px solid var(--linha);
 }
+@media (min-width: 640px)  { .servicos-grade { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1180px) { .servicos-grade { grid-template-columns: repeat(4, 1fr); } }
 .servico {
   position: relative;
   background: var(--carvao);
