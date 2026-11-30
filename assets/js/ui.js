@@ -414,7 +414,9 @@ function ligarFormulario() {
       `Nome: ${dados.nome}\n` +
       `Contato: ${dados.contato}\n` +
       `Evento: ${dados.evento || 'a definir'}\n` +
-      `Data: ${dados.data || 'a definir'}\n` +
+      // o <input type="date"> entrega ISO (2027-03-20); quem lê a mensagem
+      // é você, então vai no formato daqui
+      `Data: ${dados.data ? dados.data.split('-').reverse().join('/') : 'a definir'}\n` +
       `Local: ${dados.local || 'a definir'}\n\n` +
       `${dados.mensagem || ''}`;
 

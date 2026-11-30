@@ -6,12 +6,12 @@
 
 /* -------------------------------------------------------------
    1. PERFIL
-   Os campos marcados com « TROCAR » estão com valor de exemplo.
+   Contatos reais desde 30/11/2026.
    ------------------------------------------------------------- */
 export const PERFIL = {
   nome:     'DJ Resende',
   alias:    'RZD',
-  cidade:   'Brasil',                          // « TROCAR » ex.: 'São Paulo · SP'
+  cidade:   'Montes Claros · Belo Horizonte · MG',
   status:   'Agenda aberta · 2026/27',       // cobre o que resta de 2026 e o ano todo
   tagline:  'Sets · Eventos · Festas',
 
@@ -19,12 +19,15 @@ export const PERFIL = {
             'a pista pedir. Leitura de público em tempo real, transição limpa ' +
             'e nenhum minuto de silêncio.',
 
-  // « TROCAR » — contatos reais
-  whatsapp:   '5511999999999',                 // só números, com DDI 55
-  email:      'contato@djrzd.com.br',
-  instagram:  'djrzd',                         // sem o @
-  soundcloud: 'djrzd',
-  youtube:    '@djrzd',
+  whatsapp:   '5531992253077',                 // só números, com DDI 55
+  email:      'dj.resendee@gmail.com',
+  instagram:  'dj.rzd',                        // sem o @
+
+  // Vazio = o canal nem é montado, some da seção de contato. Não vira
+  // "a definir": isso é só para valor de EXEMPLO, não para campo em branco.
+  // Quando criar o perfil, é só preencher aqui que o cartão volta sozinho.
+  soundcloud: '',
+  youtube:    '',
 
   // Para onde o formulário envia. Veja as 3 opções no README.
   // 'whatsapp' = abre o WhatsApp com a mensagem pronta (não precisa de backend)
