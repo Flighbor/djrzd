@@ -40,7 +40,11 @@
 
   /* Ritmo vertical e layout */
   --gutter:   clamp(1.25rem, .6rem + 2.6vw, 4rem);
-  --secao-y:  clamp(5rem, 3rem + 9vw, 11rem);
+  /* Piso baixado de 5rem para 3.25rem: no celular isto valia 82px em cima E
+     embaixo de cada uma das 5 seções, ou seja 820px — uma tela inteira só de
+     ar. O teto de 11rem não mudou, então no desktop o respiro continua o
+     mesmo. */
+  --secao-y:  clamp(3.25rem, 2rem + 7vw, 11rem);
   --largura:  1320px;
 
   /* Movimento */
@@ -173,9 +177,10 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: baseline;
   gap: clamp(1rem, 3vw, 2.5rem);
-  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  /* Só os pisos desceram; os tetos são os mesmos, então o desktop não muda. */
+  padding-bottom: clamp(1.4rem, 3.2vw, 3.5rem);
   border-bottom: 1px solid var(--linha);
-  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  margin-bottom: clamp(1.75rem, 4.2vw, 4.5rem);
   flex-wrap: wrap;
 }
 

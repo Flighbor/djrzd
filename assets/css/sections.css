@@ -155,7 +155,7 @@
 /* Faixa larga com o visualizador grande */
 .palco {
   position: relative;
-  margin-top: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(1.75rem, 5vw, 5rem);
   border: 1px solid var(--linha);
   background:
     radial-gradient(ellipse 90% 140% at 50% 120%, var(--v-15), transparent 65%),
@@ -174,7 +174,7 @@
 }
 .palco-canvas {
   width: 100%;
-  height: clamp(160px, 26vw, 300px);
+  height: clamp(130px, 24vw, 300px);
   display: block;
 }
 .palco-rodape {
@@ -654,7 +654,7 @@
 .rodape {
   border-top: 1px solid var(--linha);
   background: var(--carvao);
-  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+  padding-block: clamp(2rem, 5vw, 5rem) 1.5rem;
 }
 .rodape-topo {
   display: flex;
@@ -662,7 +662,7 @@
   gap: clamp(2rem, 5vw, 4rem);
   justify-content: space-between;
   align-items: flex-start;
-  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  padding-bottom: clamp(1.75rem, 4vw, 3.5rem);
   border-bottom: 1px solid var(--linha);
 }
 .rodape-marca { max-width: 30ch; }
@@ -713,7 +713,7 @@
   gap: 1rem;
   justify-content: space-between;
   align-items: center;
-  padding-top: 1.75rem;
+  padding-top: 1.25rem;
   color: var(--cinza);
 }
 .rodape-base a { color: var(--cinza); transition: color .25s; }

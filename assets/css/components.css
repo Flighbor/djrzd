@@ -393,6 +393,17 @@
   display: grid;
   place-items: center;
 }
+/* No celular o card ocupa a largura toda, e a capa quadrada virava 333px de
+   altura num card de 479px: 69% do card era só arte, e com 6 cards isso dava
+   quase 3 telas de rolagem. Em 16/9 ela cai para ~187px. A arte é procedural
+   (desenhada a partir de clientWidth/clientHeight), então ela se reajusta
+   sozinha à proporção nova — não é imagem cortada.
+   Vem DEPOIS da regra base de propósito: mesma especificidade, e no empate
+   quem ganha é quem está mais embaixo. */
+@media (max-width: 559px) {
+  .set-capa { aspect-ratio: 16 / 9; }
+}
+
 .set-capa canvas {
   position: absolute;
   inset: 0;
@@ -448,7 +459,7 @@
 }
 
 .set-info {
-  padding: 1.15rem 1.25rem 1.3rem;
+  padding: 1rem 1.1rem 1.1rem;
   display: flex;
   flex-direction: column;
   gap: .55rem;
