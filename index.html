@@ -34,6 +34,54 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://flighbor.github.io/djrzd/">
 
+<!-- Dados estruturados (schema.org). Bloco invisível na tela: serve para o
+     Google entender QUEM é o site, não para o visitante ler.
+
+     O tipo é MusicGroup porque a definição do schema.org cobre músico solo,
+     e ele herda de Organization — é de lá que vêm telephone, email, sameAs
+     e areaServed, que é o campo que diz "atende estas cidades" para quem não
+     tem endereço de loja.
+
+     O sameAs apontando para o Instagram é o que liga as duas pontas: ajuda o
+     Google a entender que o perfil e este site são a mesma pessoa.
+
+     Telefone e e-mail NÃO entram aqui de propósito. Eles moram no config.js,
+     e o cabeçalho daquele arquivo promete que ele é o único que se edita no
+     dia a dia — duplicar o contato aqui significaria que trocar o número lá
+     deixaria este bloco velho em silêncio, e aí o Google passaria a servir um
+     contato morto. Os dois já são legíveis na própria página, no link wa.me
+     e no mailto:, que é de onde o robô tira essa informação de qualquer jeito.
+
+     ⚠️ As URLs aqui são absolutas e presas ao endereço atual. Se um dia mudar
+     de domínio, estas três (url, image, @id) mudam junto com og:url, og:image
+     e o canonical logo acima. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "@id": "https://flighbor.github.io/djrzd/#dj",
+  "name": "DJ Resende",
+  "alternateName": "DJ RZD",
+  "description": "DJ open format em Montes Claros e Belo Horizonte. Funk, eletrônica, pop e house para casamento, festa, bar e evento corporativo.",
+  "url": "https://flighbor.github.io/djrzd/",
+  "image": "https://flighbor.github.io/djrzd/assets/img/capa-set-vol01.png",
+  "genre": ["Funk", "Eletrônica", "Pop", "House", "Open Format"],
+  "sameAs": ["https://instagram.com/dj.rzd"],
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Montes Claros",
+      "containedInPlace": { "@type": "State", "name": "Minas Gerais" }
+    },
+    {
+      "@type": "City",
+      "name": "Belo Horizonte",
+      "containedInPlace": { "@type": "State", "name": "Minas Gerais" }
+    }
+  ]
+}
+</script>
+
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/perfil-violeta.png">
 
