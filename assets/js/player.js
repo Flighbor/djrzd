@@ -99,7 +99,6 @@ class Player {
     this.lista = faixas.slice();
   }
 
-  /** Troca a lista de reprodução (usado pelos filtros de estilo). */
   /**
    * Troca a lista de reprodução (usado pelos filtros de estilo).
    *
@@ -153,6 +152,12 @@ class Player {
     const temArquivo = await this._carregarArquivo(faixa.arquivo, meuToken);
     if (meuToken !== this.token) return;   // o usuário já trocou de faixa
 
+    // Rede de segurança: entre o _pararTudo() lá de cima e esta linha passou
+    // um await inteiro, e o token sozinho não cobre tudo — ele detecta troca
+    // de faixa, não alguém tendo dado play no meio do carregamento. Parar de
+    // novo é idempotente e garante que nada de som vem herdado daqui pra
+    // frente, em especial o sintetizador tocando por baixo de um MP3.
+    this._pararTudo();
     this.carregando = false;
 
     if (temArquivo) {
@@ -236,7 +241,14 @@ class Player {
   }
 
   retomar() {
-    if (this.tocando || !this.faixa) return;
+    // `carregando` entra na guarda porque, durante o await de _tocar(), o
+    // `tocando` JÁ É false — o _pararTudo() zerou ele antes do await. Sem
+    // isto, um clique no play nessa janela caía aqui (em vez de pausar) e
+    // ligava o sintetizador por baixo da faixa que ainda estava carregando.
+    // Hoje a janela é de ~30 ms porque o 404 responde na hora; com MP3 de
+    // verdade ela dura o download inteiro, que é justo quando alguém
+    // impaciente cutuca o botão.
+    if (this.tocando || this.carregando || !this.faixa) return;
     this._garantirContexto();
     this.tocando = true;
 
