@@ -11,7 +11,11 @@
 export const PERFIL = {
   nome:     'DJ Resende',
   alias:    'RZD',
-  cidade:   'Montes Claros · Belo Horizonte · MG',
+  // "BH" em vez do nome inteiro: no rodapé a coluna tem 157px e, em mono
+  // maiúsculo, o nome completo quebrava em 3 linhas com "MG" sozinho na
+  // última. O nome por extenso continua no title, na description e no
+  // JSON-LD, que é onde a busca procura.
+  cidade:   'Montes Claros e BH · MG',
   status:   'Agenda aberta · 2026/27',       // cobre o que resta de 2026 e o ano todo
   tagline:  'Sets · Eventos · Festas',
 
@@ -189,26 +193,25 @@ export const SETS = [
 export const SERVICOS = [
   {
     titulo: 'Festa privada',
-    texto: 'Aniversário, confraternização, festa em casa ou em salão. Setlist ' +
-           'montada com você antes e ajustada ao vivo conforme a pista responde.',
+    // ORÇAMENTO: até ~93 caracteres. Medido no celular — a coluna do card
+    // tem 293px e cabem 34 caracteres por linha, então 3 linhas é o limite
+    // antes de o texto ser cortado com reticências.
+    texto: 'Aniversário, confraternização ou festa em casa. Setlist montada e ajustada ao vivo.',
     tags: ['3 a 6 h', 'Open format', 'Setlist a combinar']
   },
   {
     titulo: 'Casamento',
-    texto: 'Cerimônia, recepção e pista em três climas diferentes. Alinho música ' +
-           'de entrada, primeira dança e o momento exato de virar a chave.',
+    texto: 'Cerimônia, recepção e pista em três climas. Alinho entrada, dança e a virada.',
     tags: ['Cerimônia', 'Recepção', 'Pista']
   },
   {
     titulo: 'Bar / Balada',
-    texto: 'Residência ou data avulsa. Leitura de público constante e energia ' +
-           'crescente do primeiro ao último set, sem quebra entre blocos.',
+    texto: 'Residência ou data avulsa. Energia crescente do primeiro ao último set.',
     tags: ['Residência', 'Data avulsa', 'B2B']
   },
   {
     titulo: 'Corporativo',
-    texto: 'Evento de empresa, lançamento, feira ou happy hour. Volume e ' +
-           'repertório calibrados para o ambiente — dá pra conversar e dançar.',
+    texto: 'Empresa, lançamento ou happy hour. Volume que deixa conversar e dançar.',
     tags: ['Happy hour', 'Lançamento', 'Feira']
   }
 ];
@@ -258,5 +261,5 @@ export const SOBRE = {
    ------------------------------------------------------------- */
 export const TICKER = [
   'Funk', 'Eletrônica', 'Pop', 'House', 'Throwback', 'Open Format',
-  'Booking 2026/27', 'Sets ao vivo', 'A.K.A. RZD'
+  'Booking 2026/27', 'Sets ao vivo', 'DJ RZD'
 ];

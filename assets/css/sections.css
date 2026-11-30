@@ -422,10 +422,12 @@
 .servico {
   position: relative;
   background: var(--carvao);
-  padding: clamp(1.6rem, 3vw, 2.4rem);
+  /* Pisos menores: no celular os 4 cards empilham, então cada rem aqui é
+     cobrado 8 vezes (topo e base de cada card). */
+  padding: clamp(1.25rem, 3vw, 2.4rem);
   display: flex;
   flex-direction: column;
-  gap: .8rem;
+  gap: .6rem;
   min-height: 230px;
   transition: background .4s var(--ease-suave);
 }
@@ -473,13 +475,30 @@
   text-transform: uppercase;
 }
 
+/* No celular os 4 cards empilham e a descrição de cada um ocupava 123px —
+   umas 6 linhas, quase 2 telas só de texto de serviço. Em 3 linhas o cliente
+   ainda entende do que se trata.
+   ATENÇÃO: isto CORTA o texto, não o reescreve. A correção de verdade é
+   encurtar as descrições no config.js; este clamp é a rede de segurança para
+   que uma descrição longa não estufe a seção de novo.
+   Vem depois das regras base: mesma especificidade, ganha quem está embaixo. */
+@media (max-width: 559px) {
+  .servico p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .servico-tags { padding-top: .6rem; }
+}
+
 /* Faixa de "o que vai junto" */
 .inclui {
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(1.25rem, 4vw, 3rem);
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  padding: clamp(1.2rem, 3vw, 2rem);
+  gap: clamp(.7rem, 3vw, 2.5rem);
+  padding: clamp(.9rem, 3vw, 2rem);
   border: 1px solid var(--linha);
   background: var(--preto);
   align-items: center;
@@ -681,6 +700,15 @@
   display: flex;
   gap: clamp(2rem, 6vw, 5rem);
   flex-wrap: wrap;
+}
+/* No celular as duas colunas empilhavam e o rodapé passava de 0,9 tela.
+   Lado a lado cabem: os links de "Navegar" são palavras curtas. */
+@media (max-width: 559px) {
+  .rodape-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
 }
 .rodape-col h4 {
   color: var(--cinza);
