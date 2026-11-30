@@ -393,17 +393,6 @@
   display: grid;
   place-items: center;
 }
-/* No celular o card ocupa a largura toda, e a capa quadrada virava 333px de
-   altura num card de 479px: 69% do card era só arte, e com 6 cards isso dava
-   quase 3 telas de rolagem. Em 16/9 ela cai para ~187px. A arte é procedural
-   (desenhada a partir de clientWidth/clientHeight), então ela se reajusta
-   sozinha à proporção nova — não é imagem cortada.
-   Vem DEPOIS da regra base de propósito: mesma especificidade, e no empate
-   quem ganha é quem está mais embaixo. */
-@media (max-width: 559px) {
-  .set-capa { aspect-ratio: 16 / 9; }
-}
-
 .set-capa canvas {
   position: absolute;
   inset: 0;
@@ -510,6 +499,75 @@
   to   { height: 100%; }
 }
 .set-card.pausado .set-eq i { animation-play-state: paused; }
+
+/* ---------- CARD DEITADO NO CELULAR ----------
+   Em pé, cada card custava 328px — com 6 sets, 2,5 telas só de grade.
+   Deitado (polegar à esquerda, texto à direita) cai para perto de 125px.
+
+   Este bloco mora no FIM da seção do card de propósito: quase toda regra
+   aqui empata em especificidade com a regra base lá de cima, e no empate
+   quem ganha é quem vem depois no arquivo. */
+@media (max-width: 559px) {
+  .set-card { flex-direction: row; }
+
+  .set-capa {
+    /* Largura fixa; a ALTURA vem do card, porque o flex estica o item no eixo
+       cruzado. Não adianta pedir aspect-ratio aqui — seria ignorado. O polegar
+       sai levemente mais alto que largo (116x~132) e tudo bem: a arte é
+       procedural e se recompõe, não é foto esticada. */
+    flex: 0 0 116px;
+  }
+
+  /* O índice "01" é decoração e não cabe em 116px. O BPM fica — é informação
+     que quem contrata realmente olha — mas desce para o canto de baixo, fora
+     do caminho do botão de play, que é centralizado. */
+  .set-capa-num { display: none; }
+  .set-capa-bpm {
+    top: auto;
+    right: auto;
+    bottom: .4rem;
+    left: .5rem;
+  }
+
+  /* 44px é o mesmo mínimo de toque aplicado aos controles do player. O card
+     inteiro já é clicável, então o botão é sobretudo affordance — mas não há
+     motivo para ser o único alvo abaixo do padrão. */
+  .set-play { width: 44px; height: 44px; }
+  .set-play svg { width: 16px; height: 16px; }
+
+  .set-info {
+    padding: .7rem .9rem .75rem;
+    gap: .25rem;
+    justify-content: center;
+    min-width: 0;             /* sem isto um título longo estica o card */
+  }
+  .set-titulo { font-size: 1rem; }
+
+  /* Descrição presa em 2 linhas: o clamp põe o teto, o min-height põe o piso.
+     Hoje todas as 6 já ocupam 2 linhas, então o piso não muda nada na tela —
+     ele existe para quando o config.js ganhar uma descrição curta, que senão
+     deixaria aquele card mais baixo que os vizinhos.
+
+     O que NÃO é uniforme é o título: "Depois da Meia-Noite" precisa de 210px
+     numa coluna de 188px e quebra em duas linhas, deixando esse card 16px mais
+     alto. Medi: nem a 0.9rem ele caberia (189px), e títulos futuros podem ser
+     maiores ainda. Truncar o título — que é o rótulo principal do set — seria
+     pior que a diferença de altura, e reservar 2 linhas para todos devolveria
+     64px do que esta mudança economizou. Fica como está, de propósito. */
+  .set-info > p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 3em;
+  }
+
+  /* o `margin-top: auto` da meta jogaria a linha para longe num card baixo */
+  .set-meta {
+    margin-top: .15rem;
+    padding-top: 0;
+  }
+}
 
 /* ---------- PLAYER FIXO ---------- */
 .player {
