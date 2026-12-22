@@ -149,8 +149,18 @@ class Player {
     this.synthPos = 0;
     this._emitirMudou();
 
-    const temArquivo = await this._carregarArquivo(faixa.arquivo, meuToken);
+    let temArquivo = await this._carregarArquivo(faixa.arquivo, meuToken);
     if (meuToken !== this.token) return;   // o usuário já trocou de faixa
+
+    // Prévia da Apple que não abriu: o endereço pode ter mudado.
+    if (!temArquivo && faixa.apple) {
+      const nova = await this._buscarPrevia(faixa.apple);
+      if (meuToken !== this.token) return;
+      if (nova) {
+        temArquivo = await this._carregarArquivo(nova, meuToken, 8000);
+        if (meuToken !== this.token) return;
+      }
+    }
 
     // Rede de segurança: entre o _pararTudo() lá de cima e esta linha passou
     // um await inteiro, e o token sozinho não cobre tudo — ele detecta troca
@@ -168,6 +178,10 @@ class Player {
       } catch (e) {
         this.tocando = false;
       }
+    } else if (faixa.apple) {
+      // Batida sintetizada com o nome de uma música famosa enganaria quem
+      // ouve: aqui é melhor avisar do que inventar som.
+      this.modo = 'indisponivel';
     } else {
       this.modo = 'sintetizado';
       this.synthInicio = this.ctx.currentTime;
@@ -183,7 +197,7 @@ class Player {
    * Tenta carregar o MP3. Resolve true se deu certo, false se o
    * arquivo não existe / não é legível — aí entra o sintetizador.
    */
-  _carregarArquivo(url, meuToken) {
+  _carregarArquivo(url, meuToken, prazo = 3500) {
     return new Promise(resolve => {
       if (!url) { resolve(false); return; }
 
@@ -201,7 +215,7 @@ class Player {
       const aoFalhar = () => encerrar(false);
 
       // Se demorar demais, assume que não vai vir e já toca a prévia.
-      const limite = setTimeout(() => encerrar(false), 3500);
+      const limite = setTimeout(() => encerrar(false), prazo);
 
       this.audio.addEventListener('loadedmetadata', aoCarregar, { once: true });
       this.audio.addEventListener('error', aoFalhar, { once: true });
@@ -212,6 +226,22 @@ class Player {
       // se o usuário trocou de faixa nesse meio tempo, descarta
       if (meuToken !== this.token) encerrar(false);
     });
+  }
+
+  /** Pergunta à Apple o endereço atual da prévia. Null se não conseguir. */
+  async _buscarPrevia(id) {
+    const controle = new AbortController();
+    const limite = setTimeout(() => controle.abort(), 5000);
+    try {
+      const r = await fetch(`https://itunes.apple.com/lookup?country=br&id=${id}`,
+        { signal: controle.signal });
+      const dados = await r.json();
+      return dados.results?.[0]?.previewUrl || null;
+    } catch (e) {
+      return null;
+    } finally {
+      clearTimeout(limite);
+    }
   }
 
   alternar() {
@@ -249,6 +279,8 @@ class Player {
     // verdade ela dura o download inteiro, que é justo quando alguém
     // impaciente cutuca o botão.
     if (this.tocando || this.carregando || !this.faixa) return;
+    // a prévia falhou antes: o play tenta carregar de novo
+    if (this.modo === 'indisponivel') { this._tocar(this.atual, this.indice); return; }
     this._garantirContexto();
     this.tocando = true;
 

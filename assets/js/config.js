@@ -115,7 +115,7 @@ export const ESTILOS = [
   {
     id: 'openformat',
     nome: 'Open Format',
-    bpm: [90, 150],
+    bpm: [88, 150],
     energia: 100,
     texto: 'Sem gênero fixo: a setlist se monta durante a festa. Sertanejo que ' +
            'vira funk, pop que vira house. É aqui que a leitura de pista aparece.'
@@ -123,67 +123,169 @@ export const ESTILOS = [
 ];
 
 /* -------------------------------------------------------------
-   3. SETS
-   Coloque os MP3 em assets/audio/ e aponte o caminho em `arquivo`.
-   Enquanto o arquivo não existir, o site toca uma prévia sintetizada
-   no BPM do set — então nada fica quebrado ou mudo.
+   3. MÚSICAS E SETS
+   Hoje a grade mostra músicas conhecidas de cada estilo: são as prévias
+   oficiais de 30 s da Apple Music, tocadas direto do servidor deles.
 
-   duracao → em segundos (ex.: 4 min 20 s = 260)
+   apple   → ID da música na Apple. Se o endereço da prévia mudar, o player
+             usa este número para achar o novo sozinho.
+   arquivo → endereço da prévia
+   link    → página da música completa (vira "Ouvir completa" no card)
+   descricao → artista
+
+   ---- QUANDO GRAVAR UM SET ----
+   Ponha o MP3 em assets/audio/ e troque um item da lista por um assim,
+   SEM os campos `apple` e `link`:
+
+   {
+     id: 'rzd-002',
+     titulo: 'Mandelão Hour',
+     estilo: 'funk',
+     bpm: 140,
+     duracao: 218,                    // em segundos (3min38 = 218)
+     arquivo: 'assets/audio/mandelao-hour.mp3',
+     descricao: 'Bloco de funk automotivo, sem freio do começo ao fim.'
+   }
+
+   Os outros sets planejados:
+     RZD Sessions Vol. 01 · openformat · 128 · rzd-sessions-01.mp3
+     Depois da Meia-Noite · eletronica · 126 · depois-da-meia-noite.mp3
+     Pop Não Morreu       · pop        · 118 · pop-nao-morreu.mp3
+     Aquecimento          · house      · 122 · aquecimento.mp3
+     Fita Cassete         · throwback  · 110 · fita-cassete.mp3
    ------------------------------------------------------------- */
 export const SETS = [
   {
-    id: 'rzd-001',
-    titulo: 'RZD Sessions Vol. 01',
+    id: 'ai-se-eu-te-pego',
+    titulo: 'Ai Se Eu Te Pego',
     estilo: 'openformat',
-    bpm: 128,
-    duracao: 272,
-    arquivo: 'assets/audio/rzd-sessions-01.mp3',
-    descricao: 'O cartão de visita. Passa por funk, pop e house em 4 minutos.'
+    bpm: 96,
+    duracao: 30,
+    apple: 1475774671,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/18/fc/1c18fc4d-1607-afdb-5274-7b9e4c7bd989/mzaf_6981425071150064493.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/ai-se-eu-te-pego/1475773466?i=1475774671',
+    descricao: 'Michel Teló'
   },
   {
-    id: 'rzd-002',
-    titulo: 'Mandelão Hour',
+    id: 'bum-bum-tam-tam',
+    titulo: 'Bum Bum Tam Tam',
     estilo: 'funk',
-    bpm: 140,
-    duracao: 218,
-    arquivo: 'assets/audio/mandelao-hour.mp3',
-    descricao: 'Bloco de funk automotivo, sem freio do começo ao fim.'
+    bpm: 132,
+    duracao: 30,
+    apple: 1591005156,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/d2/d5/5ed2d53d-369d-350d-5569-7eb5d05437ae/mzaf_3116198879303436674.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/bum-bum-tam-tam/1591005066?i=1591005156',
+    descricao: 'MC Fioti'
   },
   {
-    id: 'rzd-003',
-    titulo: 'Depois da Meia-Noite',
+    id: 'wake-me-up',
+    titulo: 'Wake Me Up',
+    estilo: 'eletronica',
+    bpm: 124,
+    duracao: 30,
+    apple: 1440872929,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/1e/60/681e601f-e1f2-4ebb-37de-adf00bdf57b6/mzaf_8266263075137964740.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/wake-me-up/1440872730?i=1440872929',
+    descricao: 'Avicii'
+  },
+  {
+    id: 'levitating',
+    titulo: 'Levitating',
+    estilo: 'pop',
+    bpm: 103,
+    duracao: 30,
+    apple: 1538003843,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/dc/4d/59dc4dda-93ff-8f1c-c536-f005f6ea6af5/mzaf_3066686759813252385.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/levitating/1538003494?i=1538003843',
+    descricao: 'Dua Lipa'
+  },
+  {
+    id: 'prayer-in-c',
+    titulo: 'Prayer in C',
+    estilo: 'house',
+    bpm: 123,
+    duracao: 30,
+    apple: 868190323,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/a2/a6/cfa2a67a-de30-3811-b82d-e93207b23233/mzaf_12969585859926429308.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/prayer-in-c-robin-schulz-radio-edit/868190316?i=868190323',
+    descricao: 'Lilly Wood & The Prick, Robin Schulz'
+  },
+  {
+    id: 'what-is-love',
+    titulo: 'What Is Love',
+    estilo: 'throwback',
+    bpm: 124,
+    duracao: 30,
+    apple: 1731384547,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/ea/52/89ea5203-802f-2158-614c-8c7d5cedd3df/mzaf_13828661315018209252.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/what-is-love-7-mix/1731384161?i=1731384547',
+    descricao: 'Haddaway'
+  },
+  {
+    id: 'despacito',
+    titulo: 'Despacito',
+    estilo: 'openformat',
+    bpm: 89,
+    duracao: 30,
+    apple: 1447401620,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0d/cb/ec/0dcbec41-5e9e-bd09-7cdd-fdff44acdf78/mzaf_17345185466754008149.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/despacito/1447401519?i=1447401620',
+    descricao: 'Luis Fonsi & Daddy Yankee'
+  },
+  {
+    id: 'vai-malandra',
+    titulo: 'Vai Malandra',
+    estilo: 'funk',
+    bpm: 130,
+    duracao: 30,
+    apple: 1325912203,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f4/d6/89/f4d6897b-e4a5-c29a-2805-e88f58afaa24/mzaf_6882109198031027987.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/vai-malandra-feat-tropkillaz-dj-yuri-martins/1325910966?i=1325912203',
+    descricao: 'Anitta, Zaac & Maejor'
+  },
+  {
+    id: 'titanium',
+    titulo: 'Titanium',
     estilo: 'eletronica',
     bpm: 126,
-    duracao: 305,
-    arquivo: 'assets/audio/depois-da-meia-noite.mp3',
-    descricao: 'Tech house para o pico da noite. Grave redondo e drop paciente.'
+    duracao: 30,
+    apple: 726390516,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/c2/c7/27c2c78c-318e-cd6c-deb4-ebcdfec2de24/mzaf_6964948339914536280.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/titanium-feat-sia/726390068?i=726390516',
+    descricao: 'David Guetta & Sia'
   },
   {
-    id: 'rzd-004',
-    titulo: 'Pop Não Morreu',
+    id: 'uptown-funk',
+    titulo: 'Uptown Funk',
     estilo: 'pop',
-    bpm: 118,
-    duracao: 240,
-    arquivo: 'assets/audio/pop-nao-morreu.mp3',
-    descricao: 'Hits conhecidos em versão de pista, sem perder a letra.'
+    bpm: 115,
+    duracao: 30,
+    apple: 943946671,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/99/1f/91991fe5-aa77-87e4-edbc-6d68c95e5f18/mzaf_10685317694850942114.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/uptown-funk-feat-bruno-mars/943946661?i=943946671',
+    descricao: 'Mark Ronson & Bruno Mars'
   },
   {
-    id: 'rzd-005',
-    titulo: 'Aquecimento',
+    id: 'this-girl',
+    titulo: 'This Girl',
     estilo: 'house',
     bpm: 122,
-    duracao: 286,
-    arquivo: 'assets/audio/aquecimento.mp3',
-    descricao: 'Deep house para a primeira hora, quando a pista ainda enche.'
+    duracao: 30,
+    apple: 1440894921,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/38/d4/7d38d440-1b1e-82e8-51e1-1d0f34aaba98/mzaf_11209861404349012575.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/this-girl/1440894912?i=1440894921',
+    descricao: 'Kungs & Cookin’ On 3 Burners'
   },
   {
-    id: 'rzd-006',
-    titulo: 'Fita Cassete',
+    id: 'i-want-it-that-way',
+    titulo: 'I Want It That Way',
     estilo: 'throwback',
-    bpm: 110,
-    duracao: 254,
-    arquivo: 'assets/audio/fita-cassete.mp3',
-    descricao: 'Anos 90 e 2000 reprocessados. Nostalgia que ainda faz dançar.'
+    bpm: 99,
+    duracao: 30,
+    apple: 283567164,
+    arquivo: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/cd/f8/12cdf81c-f174-cd45-9a56-9b2388df9e63/mzaf_2642298639219088626.plus.aac.p.m4a',
+    link: 'https://music.apple.com/br/album/i-want-it-that-way/283567119?i=283567164',
+    descricao: 'Backstreet Boys'
   }
 ];
 

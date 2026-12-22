@@ -35,7 +35,18 @@ Se um dia instalar Node, `npx serve` também serve.
 
 ---
 
+## Músicas que estão no ar
+
+Enquanto os sets não são gravados, a grade mostra 12 músicas conhecidas (duas
+por estilo). O áudio é a prévia oficial de 30 s da Apple Music, tocada do
+servidor deles — não há MP3 de terceiros neste repositório. Cada card leva o
+link para a música completa. Para trocar uma, edite `SETS` no `config.js`.
+
+---
+
 ## Colocar os seus sets
+
+Troque um item da lista por um seu, sem os campos `apple` e `link`.
 
 1. Exporte os trechos em **MP3** (128–192 kbps já basta; 3 a 5 minutos é o ideal
    — é prévia, não o set inteiro).

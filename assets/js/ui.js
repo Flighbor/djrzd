@@ -70,7 +70,7 @@ function montarSets() {
   if (!grade) return;
 
   grade.innerHTML = SETS.map((faixa, i) => `
-    <article class="set-card" data-id="${faixa.id}" data-estilo="${faixa.estilo}"
+    <article class="set-card${faixa.apple ? ' set-card--musica' : ''}" data-id="${faixa.id}" data-estilo="${faixa.estilo}"
              data-revela style="--atraso:${i * 0.06}s">
       <div class="set-capa">
         <canvas data-capa='${JSON.stringify({ id: faixa.id })}' aria-hidden="true"></canvas>
@@ -86,6 +86,8 @@ function montarSets() {
           <span class="set-genero">${nomeEstilo(faixa.estilo)}</span>
           <i class="sep"></i>
           <span>${formatarTempo(faixa.duracao)}</span>
+          ${faixa.link ? `<a class="set-link" href="${faixa.link}" target="_blank" rel="noopener"
+             aria-label="Ouvir ${faixa.titulo} completa na Apple Music">Ouvir completa</a>` : ''}
           <span class="set-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
@@ -97,6 +99,7 @@ function montarSets() {
 
   // clique em qualquer lugar do card toca a faixa
   grade.addEventListener('click', e => {
+    if (e.target.closest('.set-link')) return;   // o link abre a Apple Music
     const card = e.target.closest('.set-card');
     if (card) player.tocarId(card.dataset.id);
   });
@@ -199,7 +202,7 @@ function montarEstilos() {
           <span class="dado-valor">${e.energia}%</span>
         </div>
         <div>
-          <span class="dado-rotulo mono">Sets no site</span>
+          <span class="dado-rotulo mono">Faixas no site</span>
           <span class="dado-valor">${String(nSets).padStart(2, '0')}</span>
         </div>
       </div>
@@ -623,7 +626,7 @@ function ligarPlayer() {
     const faixa = p.faixa;
 
     barra.classList.toggle('visivel', !!faixa);
-    barra.classList.toggle('modo-demo', p.modo === 'sintetizado');
+    barra.classList.toggle('modo-demo', p.modo === 'sintetizado' || !!faixa?.apple);
     document.documentElement.style.setProperty(
       '--player-h', faixa ? barra.offsetHeight + 'px' : '0px');
 
@@ -634,6 +637,8 @@ function ligarPlayer() {
       titulo.textContent = faixa.titulo;
       sub.textContent = p.carregando
         ? 'Carregando…'
+        : p.modo === 'indisponivel'
+        ? 'Prévia fora do ar agora'
         : `${nomeEstilo(faixa.estilo)} · ${faixa.bpm} BPM`;
       total.textContent = formatarTempo(p.duracao);
       if (capaMini) {
