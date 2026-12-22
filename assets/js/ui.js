@@ -86,8 +86,6 @@ function montarSets() {
           <span class="set-genero">${nomeEstilo(faixa.estilo)}</span>
           <i class="sep"></i>
           <span>${formatarTempo(faixa.duracao)}</span>
-          ${faixa.link ? `<a class="set-link" href="${faixa.link}" target="_blank" rel="noopener"
-             aria-label="Ouvir ${faixa.titulo} completa na Apple Music">Ouvir completa</a>` : ''}
           <span class="set-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
@@ -99,7 +97,6 @@ function montarSets() {
 
   // clique em qualquer lugar do card toca a faixa
   grade.addEventListener('click', e => {
-    if (e.target.closest('.set-link')) return;   // o link abre a Apple Music
     const card = e.target.closest('.set-card');
     if (card) player.tocarId(card.dataset.id);
   });

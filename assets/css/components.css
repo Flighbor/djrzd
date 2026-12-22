@@ -475,14 +475,6 @@
   flex-shrink: 0;
 }
 .set-genero { color: var(--violeta); }
-.set-link {
-  color: var(--cinza);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: .35rem 0;          /* aumenta a área de toque */
-}
-.set-link:hover,
-.set-link:focus-visible { color: var(--osso); }
 
 /* Barrinhas animadas no card que está tocando */
 .set-eq {
