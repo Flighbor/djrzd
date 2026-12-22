@@ -11,11 +11,9 @@
 export const PERFIL = {
   nome:     'DJ Resende',
   alias:    'RZD',
-  // "BH" em vez do nome inteiro: no rodapé a coluna tem 157px e, em mono
-  // maiúsculo, o nome completo quebrava em 3 linhas com "MG" sozinho na
-  // última. O nome por extenso continua no title, na description e no
-  // JSON-LD, que é onde a busca procura.
-  cidade:   'Montes Claros e BH · MG',
+  // Área de atendimento (contato e rodapé). Montes Claros e BH continuam no
+  // title, na description e no JSON-LD, que é onde a busca procura.
+  cidade:   'Minas Gerais inteiro',
   status:   'Agenda aberta · 2026/27',       // cobre o que resta de 2026 e o ano todo
   tagline:  'Sets · Eventos · Festas',
 
