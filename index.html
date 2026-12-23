@@ -238,6 +238,17 @@
     <div class="brilho hero-brilho-1"></div>
     <div class="brilho hero-brilho-2"></div>
   </div>
+  <!-- Vídeo mudo do topo. A foto aparece na hora; o topo.js escolhe a versão
+       do celular ou do computador e apaga tudo conforme a página desce. -->
+  <div class="hero-video" data-topo-video aria-hidden="true">
+    <picture>
+      <source media="(max-width: 899px)" srcset="assets/video/topo-celular.jpg">
+      <img src="assets/video/topo-computador.jpg" alt="" width="1080" height="1920">
+    </picture>
+    <video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture
+           data-celular="assets/video/topo-celular.mp4"
+           data-computador="assets/video/topo-computador.mp4"></video>
+  </div>
   <canvas class="hero-canvas" data-viz="hero" aria-hidden="true"></canvas>
 
   <div class="wrap hero-conteudo">

@@ -36,7 +36,7 @@ New-Item -ItemType Directory -Path $saida | Out-Null
 
 Copy-Item (Join-Path $raiz 'index.html') -Destination $saida
 
-foreach ($pasta in @('css', 'js', 'img')) {
+foreach ($pasta in @('css', 'js', 'img', 'video')) {
   $de = Join-Path $raiz "assets\$pasta"
   if (Test-Path $de) {
     $para = Join-Path $saida "assets\$pasta"

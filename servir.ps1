@@ -36,6 +36,7 @@ $TIPOS = @{
     '.ico'  = 'image/x-icon'
     '.mp3'  = 'audio/mpeg'
     '.m4a'  = 'audio/mp4'
+    '.mp4'  = 'video/mp4'
     '.wav'  = 'audio/wav'
     '.ogg'  = 'audio/ogg'
     '.woff' = 'font/woff'
