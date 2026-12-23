@@ -3,7 +3,7 @@
 Portfólio de DJ em HTML, CSS e JavaScript puros. Sem build, sem dependência,
 sem `node_modules`. Construído em cima do guia da marca v1 (`/marca`).
 
-**No ar:** <https://flighbor.github.io/djrzd/>
+**No ar:** <https://djrzd.com.br/>
 **Repositório:** <https://github.com/Flighbor/djrzd>
 
 Qualquer `git push` na branch `main` republica o site sozinho, em um ou dois
@@ -130,7 +130,7 @@ git commit -m "o que mudou"
 git push
 ```
 
-Em um ou dois minutos o <https://flighbor.github.io/djrzd/> já reflete.
+Em um ou dois minutos o <https://djrzd.com.br/> já reflete.
 
 Se as duas máquinas forem mexer no projeto, puxe antes de começar:
 `git pull`.
@@ -160,7 +160,7 @@ Pendências que valem antes de divulgar para cliente:
    gera miniatura.
 
    ⚠️ **Se o site mudar de endereço** (domínio próprio, outra hospedagem),
-   três lugares no `index.html` apontam para `flighbor.github.io/djrzd` e
+   três lugares no `index.html` apontam para `djrzd.com.br` e
    precisam mudar junto: `og:url`, `og:image` e o `<link rel="canonical">`.
    Esquecer disso faz a miniatura sumir e o canonical apontar para o site
    antigo — nada quebra na tela, por isso passa despercebido.

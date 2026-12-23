@@ -22,7 +22,7 @@ export const PERFIL = {
             'e nenhum minuto de silêncio.',
 
   whatsapp:   '5531992253077',                 // só números, com DDI 55
-  email:      'dj.resendee@gmail.com',
+  email:      'contato@djrzd.com.br',
   instagram:  'dj.rzd',                        // sem o @
 
   // Vazio = o canal nem é montado, some da seção de contato. Não vira
@@ -58,7 +58,6 @@ export const PERFIL = {
    ------------------------------------------------------------- */
 export const EXEMPLOS = {
   whatsapp:   '5511999999999',
-  email:      'contato@djrzd.com.br',
   instagram:  'djrzd',
   soundcloud: 'djrzd',
   youtube:    '@djrzd'
