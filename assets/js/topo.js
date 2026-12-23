@@ -14,33 +14,67 @@ export function iniciarTopo() {
 
   const video = caixa.querySelector('video');
   const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const economia = Boolean(navigator.connection && navigator.connection.saveData);
   let visivel = true;
+
+  // O iPhone em economia de bateria (e alguns navegadores de dentro de
+  // aplicativo) recusa vídeo automático, mesmo mudo. Imagem animada ele não
+  // recusa: então a foto dá lugar a ela, e o topo se mexe do mesmo jeito.
+  const usarAnimada = () => {
+    if (caixa.classList.contains('rodando') || caixa.dataset.animada) return;
+    caixa.dataset.animada = 'sim';
+    const img = caixa.querySelector('img');
+    const nova = new Image();
+    nova.onload = () => {
+      if (caixa.classList.contains('rodando')) return;
+      caixa.querySelectorAll('source').forEach(s => s.remove());
+      img.src = nova.src;
+    };
+    nova.src = video.dataset.animada;
+  };
 
   const tocarOuPausar = () => {
     if (!video.src) return;
     if (visivel && !document.hidden) {
-      // play() é recusado no modo de pouca energia do iPhone: fica a foto
-      video.play().catch(() => {});
+      const tentativa = video.play();
+      if (tentativa) {
+        tentativa.catch(erro => { if (erro.name !== 'AbortError') usarAnimada(); });
+      }
     } else {
       video.pause();
     }
   };
 
   // A foto fica por baixo; o vídeo só aparece quando está rodando de fato.
-  // Quem pediu menos movimento ou economia de dados fica só com a foto.
-  if (!semMovimento && !economia) {
+  // Quem pediu menos movimento no aparelho fica só com a foto.
+  if (!semMovimento) {
     video.muted = true;
     video.addEventListener('playing', () => caixa.classList.add('rodando'), { once: true });
 
+    let carregou = false;
     const carregar = () => {
+      if (carregou) return;
+      carregou = true;
       const celular = window.matchMedia('(max-width: 899px)').matches;
       video.src = celular ? video.dataset.celular : video.dataset.computador;
       tocarOuPausar();
     };
     // depois do load, para não atrasar a abertura do site
     if (document.readyState === 'complete') carregar();
-    else window.addEventListener('load', carregar, { once: true });
+    else {
+      window.addEventListener('load', carregar, { once: true });
+      // internet lenta: um arquivo travado não pode segurar o vídeo para sempre
+      setTimeout(carregar, 3000);
+    }
+
+    // Um toque na tela libera o vídeo onde o automático foi recusado
+    const noToque = () => {
+      if (caixa.classList.contains('rodando')) {
+        document.removeEventListener('click', noToque);
+      } else {
+        tocarOuPausar();
+      }
+    };
+    document.addEventListener('click', noToque);
 
     document.addEventListener('visibilitychange', tocarOuPausar);
   }
